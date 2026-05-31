@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyins Frame and Print</title>
+    <style>
+        /* 1. DESIGN SYSTEM & VARIABLES */
+        :root {
+            --bg-cream: #FDFBF7;
+            --surface-tan: #F5EFEB;
+            --primary-brown: #4A3525;
+            --accent-gold: #C5A059;
+            --text-dark: #2C1E15;
+            --text-light: #766355;
+            --white: #FFFFFF;
+            --promo-dark: #1A130E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 2. NAVBAR */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--surface-tan);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* 3. HERO SECTION WITH BACKGROUND IMAGE */
+        .hero {
+            margin-top: 70px;
+            padding: 8rem 2rem 10rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(44, 30, 21, 0.75), rgba(44, 30, 21, 0.75)), url('300125.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--accent-gold);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* 3.5. MEGA SALES PROMO SECTION */
+        .promo-section {
+            background-color: var(--promo-dark);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .promo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .promo-badge {
+            background-color: var(--accent-gold);
+            color: var(--promo-dark);
+            padding: 0.4rem 1.5rem;
+            font-weight: 700;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-title {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .promo-subtitle {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            text-align: left;
+        }
+
+        .promo-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 2.5rem;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .promo-box h3 {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .promo-list {
+            list-style: none;
+        }
+
+        .promo-list li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1.8rem;
+            font-size: 1rem;
+            color: #E2D9D2;
+        }
+
+        .promo-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .promo-note {
+            grid-column: span 2;
+            text-align: center;
+            background: rgba(197, 160, 89, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px dashed var(--accent-gold);
+            color: #E2D9D2;
+            font-size: 0.95rem;
+        }
+
+        /* 4. JAVASCRIPT CANVAS DIVIDER */
+        .canvas-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 3rem auto 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            display: block;
+            background: transparent;
+        }
+
+        /* 5. PRODUCT/SERVICES GRID */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-brown);
+            margin: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .grid-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--surface-tan);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(74, 53, 37, 0.08);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--accent-gold);
+            display: block;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h3 {
+            color: var(--primary-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 6. ABOUT / LOCATION */
+        .about-location {
+            max-width: 800px;
+            margin: 5rem auto;
+            padding: 3rem 2rem;
+            background-color: var(--surface-tan);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .about-location h2 {
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+        }
+
+        .location-badges-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background-color: var(--primary-brown);
+            color: var(--white);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 6px rgba(74, 53, 37, 0.1);
+        }
+
+        .location-badge.secondary {
+            background-color: var(--accent-gold);
+        }
+
+        /* 7. UPDATED INTERACTIVE CONTACT & REQUEST SECTION */
+        .newsletter-section {
+            background-color: var(--white);
+            border-top: 1px solid var(--surface-tan);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter-container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .newsletter-container h2 {
+            color: var(--primary-brown);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .newsletter-container p {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Premium Form Layout Stack */
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+        }
+
+        .newsletter-form input[type="text"],
+        .newsletter-form input[type="email"],
+        .newsletter-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #D1C7BD;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            transition: border-color 0.3s;
+        }
+
+        .newsletter-form input:focus,
+        .newsletter-form textarea:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .newsletter-form textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-brown);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--accent-gold);
+        }
+
+        /* 8. MODERN MARQUEE STYLE (BOTTOM PLACEMENT) */
+        .marquee-wrapper {
+            background-color: var(--accent-gold);
+            color: var(--white);
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: smoothMarquee 25s linear infinite;
+        }
+
+        .marquee-content span {
+            padding: 0 2rem;
+        }
+
+        @keyframes smoothMarquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* 9. FOOTER */
+        footer {
+            background-color: var(--primary-brown);
+            color: var(--surface-tan);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* 10. RESPONSIVE MEDIA QUERIES */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.2rem; }
+            .hero-logo { width: 100px; height: 100px; }
+            .promo-title { font-size: 1.8rem; }
+            .promo-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .promo-note { grid-column: span 1; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="logo.jpg.jpeg" alt="Oyins Frame and Print Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;">
+                <span style="color: #4A3525; font-weight: 700;">Oyins <span style="color: #C5A059;">Frame & Print</span></span>
+            </div>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#promo">Mega Sale</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+                <a href="#request-form">Place Request</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img class="hero-logo" src="logo.jpg.jpeg" alt="Oyins Brand Logo">
+            <h1>Oyins Frame and Print</h1>
+            <p>"Art that speaks, frame that impress"</p>
+        </div>
+    </section>
+
+    <section id="promo" class="promo-section">
+        <div class="promo-container">
+            <div class="promo-badge">Upcoming Campaign</div>
+            <h2 class="promo-title">OUR 7-DAYS FRAME SALES</h2>
+            <p class="promo-subtitle">Official Catalog & Price List Broadcasts on June 1st!</p>
+            
+            <div class="promo-grid">
+                <div class="promo-box">
+                    <h3>📢 Campaign Offers</h3>
+                    <ul class="promo-list">
+                        <li>Sales officially commence from <strong>June 15th – 21st</strong>.</li>
+                        <li>Massive price crash: All frame prices slashed by <strong>50%</strong>!</li>
+                        <li>Selected photo printing works slashed by <strong>20%</strong>.</li>
+                        <li>We are giving away <strong>10 glass frames completely free</strong> to lucky qualifiers.</li>
+                        <li>Flexible deals: We accept deposits during sales, balance completed at the end of the stipulated period.</li>
+                        <li>Open for profitable wholesale and middleman custom partnership deals.</li>
+                    </ul>
+                </div>
+
+                <div class="promo-box">
+                    <h3>🎁 Free Glass Frame Eligibility</h3>
+                    <ul class="promo-list">
+                        <li>Must have patronized our store at least 3 times previously.</li>
+                        <li>Must have successfully referred at least 3 clients to us.</li>
+                        <li>New customers can qualify by ensuring at least 3 personal orders come from you during the active 7 days.</li>
+                        <li>Share our link out! Ensure at least 10 people send a direct message (DM) referencing your referral name.</li>
+                        <li>Automatic entry and premium appreciation slots open for our regular customers and active supporters.</li>
+                    </ul>
+                </div>
+
+                <div class="promo-note">
+                    ⚠️ <strong>Important Note:</strong> This exclusive sales campaign is strictly valid for the stipulated period only. Remember, <strong>payment validates order placement</strong>. Don't miss out!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="canvas-container">
+        <canvas id="lineDivider" width="600" height="40"></canvas>
+    </div>
+
+    <section id="gallery">
+        <h2 class="section-title">Our Premium Showcase</h2>
+        <div class="grid-container">
+            
+            <div class="card">
+                <img class="card-img" src="card.jpg.jpeg" alt="Premium Picture Framing">
+                <div class="card-body">
+                    <h3>Custom Frames</h3>
+                    <p>Expertly tailored business id card to showcase your business</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img class="card-img" src="frame.jpg.jpeg" alt="Photo Printing & Customization">
+                <div class="card-body">
+                    <h3>Photo Printing</h3>
+                    <p>High-definition photo printing and full customization services matching your creative specifications.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img class="card-img" src="print.jpg.jpeg" alt="Corporate & Personal Gifts">
+                <div class="card-body">
+                    <h3>Corporate & Personal Gifts</h3>
+                    <p>Bespoke personalization on custom mugs, premium business cards, and sleek commemorative award plaques.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="about-location">
+        <h2>Premium Quality, Serving Across States</h2>
+        <p>At Oyins Frame and Print, we ensure neat, high-quality craft production. We proudly provide swift, seamless delivery services across all locations within both states.</p>
+        <div class="location-badges-container">
+            <div class="location-badge">All of Ekiti State</div>
+            <div class="location-badge secondary">All of Ondo State</div>
+        </div>
+    </section>
+
+    <section id="request-form" class="newsletter-section">
+        <div class="newsletter-container">
+            <h2>Join Our Updates & Place Orders</h2>
+            <p>Fill out the request form below to drop custom framing orders, join our catalog broadcast list, or ask questions!</p>
+            
+            <form class="newsletter-form" action="https://formspree.io/f/xoqgkyre" method="POST">
+                
+                <div class="form-group">
+                    <label for="user-name">Full Name</label>
+                    <input type="text" id="user-name" name="Full Name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-email">Email Address</label>
+                    <input type="email" id="user-email" name="Email Address" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-request">What do you want?</label>
+                    <textarea id="user-request" name="Customer Request" placeholder="Describe the type of custom frame, dimension, photo printing, or corporate gift items you want..." required></textarea>
+                </div>
+
+                <button type="submit">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span>⚡ Swift & Neat Delivery Across All Locations in Ekiti State & Ondo State!</span>
+            <span>•</span>
+            <span>🖼️ Premium Quality Custom Framing & High-Definition Photo Printing</span>
+            <span>•</span>
+            <span>⚡ Swift & Neat Delivery Across All Locations in Ekiti State & Ondo State!</span>
+            <span>•</span>
+            <span>🖼️ Premium Quality Custom Framing & High-Definition Photo Printing</span>
+            <span>•</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Oyins Frame and Print. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('lineDivider');
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Main Elegant Base Line (Dark Brown Line)
+            ctx.beginPath();
+            ctx.moveTo(50, 20);   
+            ctx.lineTo(550, 20);  
+            ctx.strokeStyle = '#4A3525'; 
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Draw Accent Decorative Line (Gold Line)
+            ctx.beginPath();
+            ctx.moveTo(150, 26);  
+            ctx.lineTo(450, 26);  
+            ctx.strokeStyle = '#C5A059'; 
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Draw Small Center Diamond Focal Point
+            ctx.fillStyle = '#C5A059';
+            ctx.fillRect(296, 17, 8, 8);
+        });
+    </script>
+</body>
+</html>
